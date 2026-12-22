@@ -26,7 +26,7 @@ header{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:var
 .mast,.between,.heading{justify-content:space-between}
 .mast{min-height:82px}
 .brand{font-size:1.78rem;font-weight:680;gap:6px;white-space:nowrap}
-.brand img{width:45px;height:45px;border-radius:50%;margin-right:6px}
+.brand img{width:53px;height:53px;border-radius:50%;margin-right:6px}
 .brand i,h1 i{color:var(--accent);font-weight:490}
 nav{gap:38px;font-weight:600;font-size:.96rem}
 nav a:hover,.textlink:hover{color:var(--accent)}
@@ -52,8 +52,15 @@ h1{font-size:clamp(4.5rem,8vw,7.65rem);line-height:.98;letter-spacing:-.064em}
 .composition:before{content:"";position:absolute;inset:-2% 9% 2% 13%;border-radius:55% 55% 7% 7% / 50% 50% 6% 6%;border:1px solid var(--accent);opacity:.45}
 .inset{width:38%;aspect-ratio:1;bottom:-2%;left:-4%;border-radius:50%;border:7px solid var(--bg);box-shadow:var(--shadow)}
 .inset img{object-position:19% center}
-.seal{position:absolute;right:0;top:6%;width:24%;height:auto;stroke:none;fill:#461920;color:#461920;transform:rotate(14deg)}
-.seal text{font:bold 10.4px DM,sans-serif;letter-spacing:1.9px}
+/* Keep the original gold seal and the real neon mark on opposite faces. */
+.seal{position:absolute;right:0;top:6%;width:29%;aspect-ratio:1;perspective:550px}
+.seal-rotation{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:seal-turn 12s cubic-bezier(.45,0,.25,1) infinite}
+.seal-face{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.seal-front{stroke:none;fill:#461920;color:#461920;transform:rotate(10deg)}
+.seal-front text{font:800 11.2px DM,sans-serif;letter-spacing:1.6px}
+.seal-back{object-fit:contain;transform:rotateY(180deg);background:#201719;box-shadow:0 0 20px #ffce5070}
+@keyframes seal-turn{0%,40%{transform:rotateY(0)} 50%,90%{transform:rotateY(180deg)} 100%{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.seal-rotation{animation:none!important;transform:rotateY(180deg)}}
 .star{position:absolute;color:var(--accent);width:9%;height:auto;aspect-ratio:1}
 .s1{top:13%;left:5%}.s2{top:7%;left:14%;width:4%}
 .section{padding-block:50px 64px;border-top:1px solid var(--line)}
@@ -126,7 +133,7 @@ textarea{resize:vertical}
  .floating{display:flex;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:3;box-shadow:0 8px 32px #26031542;white-space:nowrap}
  .floating:hover{transform:translateX(-50%)}
  footer{padding-bottom:92px}
- .brand{font-size:1.45rem}.brand img{width:36px;height:36px;margin-right:1px}
+ .brand{font-size:1.45rem}.brand img{width:41px;height:41px;margin-right:1px}
  .hero h1{font-size:clamp(3.45rem,8vw,4.8rem)}.cta .btn{padding-inline:14px}.cta .textlink{font-size:.88rem}
  .eyebrow{font-size:.65rem}
 }
@@ -154,7 +161,7 @@ textarea{resize:vertical}
  .fields{grid-template-columns:1fr}.inside{padding:0 18px 24px}.cartHead{padding:14px 18px}
 }
 @media(max-width:400px){
- .brand{font-size:1.22rem;gap:4px}.brand img{width:31px;height:31px}
+ .brand{font-size:1.22rem;gap:4px}.brand img{width:34px;height:34px}
  .tools .btn svg{display:none}.tools .btn{padding:8px 10px}
  .cta{gap:12px}.cta .btn{padding:11px 14px;font-size:.87rem}
 }

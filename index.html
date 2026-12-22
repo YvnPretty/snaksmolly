@@ -7,7 +7,7 @@
 <title>M&J Snacks · Barras de snacks para eventos</title>
 <link rel="icon" href="images/logo_neon_circle.webp">
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=logo2">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mj-theme')==='dark'?'dark':'light'}catch{}</script>
 <script defer src="menu.js"></script>
 <script defer src="app.js"></script>
@@ -37,11 +37,14 @@
    <div class="arch"><img src="images/foto_boda_detalle.webp" fetchpriority="high" alt="Detalle de la barra M&J en una boda, con charolas de fruta y botanas"></div>
    <div class="inset"><img src="images/foto_frutas_pure.webp" alt="Fruta picada, zanahoria rallada y complementos de la barra"></div>
    <svg class="star s1"><use href="#spark"/></svg><svg class="star s2"><use href="#spark"/></svg>
-   <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+   <div class="seal" aria-hidden="true"><div class="seal-rotation">
+   <svg class="seal-face seal-front" viewBox="0 0 120 120">
     <defs><path id="circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
     <circle cx="60" cy="60" r="59" fill="var(--seal)"/><text><textPath href="#circle" textLength="273">M&amp;J SNACKS ✦ HECHO A TU GUSTO ✦ </textPath></text>
     <path d="M62 44q-22-11-27 11c-3 16 9 33 19 31q7-3 13 0c12 3 24-16 20-31q-5-19-25-11Zm-1 7q1-15-8-20m9 10q3-14 19-14-3 12-19 14ZM43 62q0-6 5-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
    </svg>
+   <img class="seal-face seal-back" src="images/logo_neon_circle.webp" alt="" width="120" height="120">
+   </div></div>
   </div>
  </section>
  <section id="menu" class="wrap section">
